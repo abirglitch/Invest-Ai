@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestSmart | Learn & Identify Opportunities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); }
+        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-emerald-700 flex items-center gap-2">
+                <i class="fas fa-chart-line"></i> InvestSmart
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#learn" class="hover:text-emerald-600">Learn</a>
+                <a href="#identify" class="hover:text-emerald-600">Identify Risk</a>
+                <a href="#market" class="hover:text-emerald-600">Market Basics</a>
+                <button class="bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700">Start Investing</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="gradient-bg text-white py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Stop Saving. <br>Start Growing.</h1>
+                <p class="text-emerald-100 text-lg mb-8">Identify your investor profile and master the markets with our simplified learning paths.</p>
+                <div class="flex gap-4">
+                    <a href="#identify" class="bg-white text-emerald-800 px-8 py-3 rounded-full font-bold shadow-lg">Find My Profile</a>
+                    <a href="#learn" class="border border-white px-8 py-3 rounded-full font-bold hover:bg-white/10">Browse Courses</a>
+                </div>
+            </div>
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-md">
+                <div class="flex justify-between mb-4">
+                    <span class="font-bold">Portfolio Growth Simulation</span>
+                    <span class="text-emerald-300">+12.4%</span>
+                </div>
+                <div class="h-48 flex items-end gap-2">
+                    <div class="bg-emerald-400 w-full rounded-t" style="height: 30%"></div>                    <div class="bg-emerald-400 w-full rounded-t" style="height: 45%"></div>
+                    <div class="bg-emerald-400 w-full rounded-t" style="height: 35%"></div>
+                    <div class="bg-emerald-400 w-full rounded-t" style="height: 60%"></div>
+                    <div class="bg-emerald-400 w-full rounded-t" style="height: 85%"></div>
+                </div>
+            </div>
+        </div>    </header>
+
+    <!-- Interactive Risk Identifier -->
+    <section id="identify" class="py-20 px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">            <h2 class="text-3xl font-bold">Identify Your Investment Style</h2>
+            <p class="text-gray-600 mt-2">Answer one question to see where you should start.</p>
+        </div>
+        
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+            <h3 class="text-xl font-semibold mb-6">What is your primary goal for this money?</h3>
+            <div class="grid md:grid-cols-3 gap-4" id="quiz-options">
+                <button onclick="showResult('safe')" class="p-6 border-2 border-gray-100 rounded-xl hover:border-emerald-500 text-left transition">
+                    <div class="text-emerald-600 mb-2"><i class="fas fa-shield-alt fa-2x"></i></div>
+                    <div class="font-bold">Protect Capital</div>
+                    <p class="text-sm text-gray-500">I want to avoid losses at all costs.</p>
+                </button>
+                <button onclick="showResult('balanced')" class="p-6 border-2 border-gray-100 rounded-xl hover:border-emerald-500 text-left transition">
+                    <div class="text-emerald-600 mb-2"><i class="fas fa-scale-balanced fa-2x"></i></div>
+                    <div class="font-bold">Balanced Growth</div>
+                    <p class="text-sm text-gray-500">Moderate growth with manageable risk.</p>
+                </button>
+                <button onclick="showResult('aggressive')" class="p-6 border-2 border-gray-100 rounded-xl hover:border-emerald-500 text-left transition">
+                    <div class="text-emerald-600 mb-2"><i class="fas fa-rocket fa-2x"></i></div>                    <div class="font-bold">Maximum Wealth</div>
+                    <p class="text-sm text-gray-500">High risk for high potential returns.</p>
+                </button>
+            </div>
+
+            <!-- Result Box -->
+            <div id="result-box" class="hidden mt-8 p-6 bg-emerald-50 rounded-xl border border-emerald-200">
+                <h4 class="font-bold text-emerald-900 text-lg mb-2" id="result-title"></h4>
+                <p class="text-emerald-800 mb-4" id="result-desc"></p>
+                <div class="flex gap-2" id="result-tags"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Modules -->
+    <section id="learn" class="py-20 bg-gray-100 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Investment Fundamentals</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Module 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <span class="text-xs font-bold text-emerald-600 uppercase">Level 1</span>
+                    <h3 class="text-lg font-bold mt-2">Stocks & Equities</h3>
+                    <p class="text-gray-500 text-sm mt-3 mb-6">Learn how to own pieces of the world's biggest companies.</p>
+                    <a href="#" class="text-emerald-600 font-bold text-sm">Start Lesson →</a>
+                </div>
+                <!-- Module 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <span class="text-xs font-bold text-blue-600 uppercase">Level 1</span>
+                    <h3 class="text-lg font-bold mt-2">ETFs & Funds</h3>
+                    <p class="text-gray-500 text-sm mt-3 mb-6">Diversify instantly by buying baskets of different assets.</p>
+                    <a href="#" class="text-blue-600 font-bold text-sm">Start Lesson →</a>
+                </div>
+                <!-- Module 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <span class="text-xs font-bold text-purple-600 uppercase">Level 2</span>
+                    <h3 class="text-lg font-bold mt-2">Bonds & Fixed Income</h3>
+                    <p class="text-gray-500 text-sm mt-3 mb-6">Lend money to governments and earn steady interest.</p>
+                    <a href="#" class="text-purple-600 font-bold text-sm">Start Lesson →</a>
+                </div>
+                <!-- Module 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <span class="text-xs font-bold text-orange-600 uppercase">Level 3</span>                    <h3 class="text-lg font-bold mt-2">Compound Interest</h3>
+                    <p class="text-gray-500 text-sm mt-3 mb-6">The "magic" math that builds long-term wealth.</p>
+                    <a href="#" class="text-orange-600 font-bold text-sm">Start Lesson →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 px-6">        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-500 text-sm">© 2023 InvestSmart Education. This is not financial advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(type) {
+            const box = document.getElementById('result-box');
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+            const tags = document.getElementById('result-tags');
+            
+            box.classList.remove('hidden');
+            tags.innerHTML = '';
+
+            const data = {
+                safe: {
+                    title: "The Conservative Investor",
+                    desc: "You prioritize safety. Focus on Government Bonds, High-Yield Savings, and Money Market Funds.",
+                    tags: ['Low Risk', 'Stability', 'Bonds']
+                },
+                balanced: {
+                    title: "The Balanced Growth Investor",
+                    desc: "You want growth but dislike heavy swings. A 60/40 split between Stocks and Bonds is your sweet spot.",
+                    tags: ['Medium Risk', 'Index Funds', 'Diversified']
+                },
+                aggressive: {
+                    title: "The Aggressive Wealth Builder",
+                    desc: "You have time on your side. Focus on Individual Stocks, Sector ETFs, and Emerging Markets.",
+                    tags: ['High Risk', 'High Reward', 'Equities']
+                }
+            };
+
+            title.innerText = data[type].title;
+            desc.innerText = data[type].desc;
+            data[type].tags.forEach(tag => {
+                tags.innerHTML += `<span class="bg-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">${tag}</span>`;
+            });
+
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
